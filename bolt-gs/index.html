@@ -3,13 +3,92 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BOLT-GS explores efficient 3D Gaussian Splatting training for high-quality novel-view synthesis.">
     <title>BOLT-GS</title>
-    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main>
-      <h1>BOLT-GS</h1>
-      <p>coming soon</p>
+    <header class="site-header">
+      <nav aria-label="Project navigation">
+        <a class="back-link" href="../index.html">
+          <span aria-hidden="true">&larr;</span> All projects
+        </a>
+      </nav>
+    </header>
+
+    <main class="project">
+      <header class="project-header">
+        <h1>BOLT-GS</h1>
+        <p class="subtitle">Efficient 3D Gaussian Splatting Training</p>
+      </header>
+
+      <figure class="teaser">
+        <div class="video-frame">
+          <video
+            id="room-preview"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/room-preview.jpg"
+            aria-describedby="preview-caption"
+          >
+            <source src="assets/room-preview.mp4" type="video/mp4">
+            <a href="assets/room-preview.mp4">Download the scene preview</a>
+          </video>
+        </div>
+        <figcaption id="preview-caption">
+          A novel-view rendering of an indoor scene reconstructed with BOLT-GS.
+        </figcaption>
+      </figure>
+
+      <section class="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Overview</h2>
+        <div class="overview-copy">
+          <p>
+            Training a 3D Gaussian Splatting scene involves repeated rendering,
+            backpropagation, and parameter optimization across many camera views.
+            Our analysis identifies the redundant computation in this iterative
+            process as an important bottleneck for training efficiency.
+          </p>
+          <p>
+            Motivated by this observation, we introduce BOLT-GS to improve the
+            speed&ndash;quality trade-off in 3D Gaussian Splatting training.
+            BOLT-GS offers three configurations for different training budgets
+            and reconstruction priorities.
+          </p>
+        </div>
+      </section>
+
+      <section class="configurations" aria-labelledby="configurations-heading">
+        <h2 id="configurations-heading">Training configurations</h2>
+        <div class="configuration-grid">
+          <article class="configuration">
+            <h3>Speed</h3>
+            <p>Prioritizes training efficiency for time-constrained reconstruction.</p>
+          </article>
+          <article class="configuration">
+            <h3>Balanced</h3>
+            <p>Balances training time and visual fidelity for general-purpose reconstruction.</p>
+          </article>
+          <article class="configuration">
+            <h3>Quality</h3>
+            <p>Prioritizes reconstruction fidelity with a more generous training budget.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="release-note">
+        <p>Paper and further project details coming soon.</p>
+      </footer>
     </main>
+
+    <script>
+      const preview = document.getElementById('room-preview');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        preview.play().catch(() => {});
+      }
+    </script>
   </body>
 </html>
