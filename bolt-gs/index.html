@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="BOLT-GS explores efficient 3D Gaussian Splatting training for high-quality novel-view synthesis.">
-    <title>BOLT-GS</title>
+    <title>BOLT-GS | Research manuscript</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -18,8 +18,23 @@
 
     <main class="project">
       <header class="project-header">
-        <h1>BOLT-GS</h1>
-        <p class="subtitle">Efficient 3D Gaussian Splatting Training</p>
+        <p class="review-notice">
+          <strong>This manuscript is currently under review.</strong>
+          <span>Further project details will be released on this page upon acceptance.</span>
+        </p>
+        <h1>
+          <span class="paper-acronym">BOLT-GS:</span>
+          Reorganizing 3D Gaussian Splatting Training from Birth to Update
+        </h1>
+        <nav class="paper-actions" aria-label="Paper resources and sections">
+          <span class="paper-status">
+            <strong>Paper</strong>
+            <span>Coming soon</span>
+          </span>
+          <a href="#abstract">Abstract</a>
+          <a href="#qualitative">Video</a>
+          <a href="#results">Results</a>
+        </nav>
       </header>
 
       <figure class="teaser">
@@ -39,49 +54,105 @@
           </video>
         </div>
         <figcaption id="preview-caption">
-          A novel-view rendering of an indoor scene reconstructed with BOLT-GS.
+          <strong>Qualitative preview.</strong> Novel-view rendering of an indoor scene reconstructed with BOLT-GS.
         </figcaption>
       </figure>
 
-      <section class="overview" aria-labelledby="overview-heading">
-        <h2 id="overview-heading">Overview</h2>
-        <div class="overview-copy">
-          <p>
-            Training a 3D Gaussian Splatting scene involves repeated rendering,
-            backpropagation, and parameter optimization across many camera views.
-            Our analysis identifies the redundant computation in this iterative
-            process as an important bottleneck for training efficiency.
-          </p>
-          <p>
-            Motivated by this observation, we introduce BOLT-GS to improve the
-            speed&ndash;quality trade-off in 3D Gaussian Splatting training.
-            BOLT-GS offers three configurations for different training budgets
-            and reconstruction priorities.
-          </p>
-        </div>
+      <section class="paper-section" id="abstract" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p class="abstract-copy">
+          Efficient optimization remains a central challenge for 3D Gaussian Splatting
+          (3DGS), which requires repeated rendering, backpropagation, and parameter
+          refinement across training views. Our analysis identifies redundant
+          computation during iterative multi-view optimization as an important source
+          of training overhead. We present BOLT-GS, a training framework designed to
+          improve the speed&ndash;quality trade-off of 3DGS. The framework provides
+          Speed, Balanced, and Quality configurations to accommodate different training
+          budgets and reconstruction priorities. Evaluation across 13 scenes shows
+          substantial training acceleration with comparable or improved mean PSNR
+          relative to original 3DGS.
+        </p>
       </section>
 
-      <section class="configurations" aria-labelledby="configurations-heading">
-        <h2 id="configurations-heading">Training configurations</h2>
-        <div class="configuration-grid">
-          <article class="configuration">
-            <h3>Speed</h3>
-            <p>Prioritizes training efficiency for time-constrained reconstruction.</p>
-          </article>
-          <article class="configuration">
-            <h3>Balanced</h3>
-            <p>Balances training time and visual fidelity for general-purpose reconstruction.</p>
-          </article>
-          <article class="configuration">
-            <h3>Quality</h3>
-            <p>Prioritizes reconstruction fidelity with a more generous training budget.</p>
-          </article>
-        </div>
+      <section class="paper-section" id="qualitative" aria-labelledby="qualitative-heading">
+        <h2 id="qualitative-heading">Qualitative Results</h2>
+        <figure class="supplementary-figure">
+          <div class="video-frame supplementary-video">
+            <video
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              width="1280"
+              height="862"
+              poster="assets/reconstruction-preview.jpg"
+              aria-describedby="supplementary-caption"
+            >
+              <source src="assets/reconstruction-preview.mp4" type="video/mp4">
+              <a href="assets/reconstruction-preview.mp4">Download the reconstruction comparison</a>
+            </video>
+          </div>
+          <figcaption id="supplementary-caption">
+            <strong>Reconstruction progress and novel-view rendering.</strong>
+            Comparison of FastGS (left) and BOLT-GS Quality (right) on the Truck and Room
+            scenes, with close-up ground-truth references. Numerical timing and iteration
+            annotations are omitted in this preview.
+          </figcaption>
+        </figure>
       </section>
 
-      <footer class="release-note">
-        <p>Paper and further project details coming soon.</p>
-      </footer>
+      <section class="paper-section results-section" id="results" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <p class="section-intro">
+          We compare the three training configurations with original 3DGS across 13
+          scenes. Training speedup is the ratio of mean training times and the change
+          in mean PSNR is measured against the same reference.
+        </p>
+        <figure class="results-figure">
+          <img src="assets/tradeoff-summary.png" alt="Rounded training speedup and mean PSNR change for 3DGS, BOLT-GS Quality, Balanced, and Speed. Speed is shown as a lower bound above twenty times.">
+          <figcaption>
+            <strong>Training efficiency and reconstruction quality.</strong>
+            The Speed configuration is shown as a lower bound, with mean PSNR within
+            0.01 dB of the reference. The other markers use rounded aggregate results.
+          </figcaption>
+        </figure>
+
+        <div class="table-container">
+          <table class="results-table">
+            <caption>Rounded aggregate comparison across 13 scenes.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Configuration</th>
+                <th scope="col">Training speedup</th>
+                <th scope="col">Mean PSNR change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="reference-row">
+                <th scope="row">Original 3DGS <span>Reference</span></th>
+                <td>1&times;</td>
+                <td>0 dB</td>
+              </tr>
+              <tr>
+                <th scope="row">BOLT-GS Speed <span>Training efficiency</span></th>
+                <td>&gt;20&times;</td>
+                <td>Within 0.01 dB</td>
+              </tr>
+              <tr>
+                <th scope="row">BOLT-GS Balanced <span>Speed&ndash;quality balance</span></th>
+                <td>&asymp;14&times;</td>
+                <td>&asymp; +0.25 dB</td>
+              </tr>
+              <tr>
+                <th scope="row">BOLT-GS Quality <span>Reconstruction fidelity</span></th>
+                <td>&asymp;8&times;</td>
+                <td>&asymp; +0.5 dB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="results-note">Detailed experimental protocols and additional results will accompany the public manuscript.</p>
+      </section>
     </main>
 
     <script>
